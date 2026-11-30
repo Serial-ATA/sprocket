@@ -1,6 +1,7 @@
 [workspace]
 members = [
     "crates/gauntlet",
+    "crates/spec-compliance",
     "crates/sprocket-py",
     "crates/sprocket-py-macros",
     "crates/sprocket-test-types",

@@ -5367,6 +5367,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "spec-compliance"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "git2",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "tempfile",
+ "toml",
+ "wdl",
+ "which",
+]
+
+[[package]]
 name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"

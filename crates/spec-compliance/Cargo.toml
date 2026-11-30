@@ -1,0 +1,25 @@
+[package]
+name = "spec-compliance"
+version = "0.1.0"
+publish = false
+license.workspace = true
+edition.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+git2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_with.workspace = true
+tempfile.workspace = true
+toml.workspace = true
+wdl = { path = "../wdl", version = "0.23.11" }
+which.workspace = true
+
+[lints]
+workspace = true
