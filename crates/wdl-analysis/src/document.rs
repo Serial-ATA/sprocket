@@ -366,6 +366,11 @@ impl Namespace {
     pub fn document(&self) -> &Document {
         &self.document
     }
+
+    /// Whether the namespace is referenced in the document.
+    pub fn used(&self) -> bool {
+        self.used
+    }
 }
 
 /// Represents a struct in a document.

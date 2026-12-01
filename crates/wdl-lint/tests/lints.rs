@@ -29,6 +29,7 @@ use pretty_assertions::StrComparison;
 use wdl_analysis::Analyzer;
 use wdl_analysis::Config as AnalysisConfig;
 use wdl_analysis::DiagnosticsConfig;
+use wdl_analysis::FeatureFlags;
 use wdl_analysis::Validator;
 use wdl_ast::AstNode;
 use wdl_ast::Diagnostic;
@@ -152,7 +153,9 @@ async fn analyze_source(
     config: Config,
 ) -> Result<(Vec<Diagnostic>, String), anyhow::Error> {
     let analyzer = Analyzer::new_with_validator(
-        AnalysisConfig::default().with_diagnostics_config(DiagnosticsConfig::except_all()),
+        AnalysisConfig::default()
+            .with_feature_flags(FeatureFlags::default().with_wdl_1_4())
+            .with_diagnostics_config(DiagnosticsConfig::except_all()),
         |_, _, _, _| async {},
         move || {
             let mut validator = Validator::default();

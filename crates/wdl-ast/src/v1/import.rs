@@ -67,6 +67,14 @@ impl<N: TreeNode> ImportSource<N> {
             Self::ModulePath(path) => path.span(),
         }
     }
+
+    /// The text of the import source.
+    pub fn text(&self) -> Option<String> {
+        match self {
+            Self::Uri(uri) => uri.text().map(|text| text.text().to_string()),
+            Self::ModulePath(path) => Some(path.text()),
+        }
+    }
 }
 
 /// The shape of an [`ImportStatement`].
